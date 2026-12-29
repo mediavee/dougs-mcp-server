@@ -28,8 +28,9 @@ jobs:
       - run: ./scripts/check
 
   # The only required check: branch rules name it, so jobs can change freely.
+  # always(), not !cancelled(): a skipped required job reports success, so a cancelled run would pass.
   ci-ok:
-    if: ${{ !cancelled() }}
+    if: always()
     needs: [gate]
     runs-on: ubuntu-latest
     timeout-minutes: 2
